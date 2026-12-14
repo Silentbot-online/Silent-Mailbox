@@ -1,0 +1,12 @@
+{
+  "name": "silent-mailbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A privacy-first static mailbox dashboard starter.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "npx serve dist -l 3000"
+  },
+  "engines": { "node": ">=20" }
+}
