@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Silent Mailbox — a calm, privacy-first mailbox dashboard." />
+    <meta name="theme-color" content="#101828" />
+    <title>Silent Mailbox</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mail-list">Skip to messages</a>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Mailbox navigation">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>Silent Mailbox</span></div>
+        <button id="compose-button" class="compose" type="button">+ Compose</button>
+        <nav aria-label="Folders">
+          <button class="folder active" data-folder="Inbox" type="button">Inbox <span>3</span></button>
+          <button class="folder" data-folder="Starred" type="button">Starred</button>
+          <button class="folder" data-folder="Sent" type="button">Sent</button>
+          <button class="folder" data-folder="Drafts" type="button">Drafts <span>1</span></button>
+          <button class="folder" data-folder="Archive" type="button">Archive</button>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Private workspace</div>
+      </aside>
+      <section class="mailbox" aria-label="Mailbox">
+        <header class="toolbar">
+          <div><p class="eyebrow">Workspace</p><h1 id="folder-title">Inbox</h1></div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search mail" aria-label="Search mail" /></label>
+          <button id="theme-button" class="icon-button" type="button" aria-label="Switch color theme">◐</button>
+        </header>
+        <div class="mail-controls"><span id="message-count" aria-live="polite"></span><button id="mark-read" type="button">Mark all read</button></div>
+        <div id="mail-list" class="mail-list" aria-live="polite"></div>
+      </section>
+      <section id="reader" class="reader" aria-label="Message reader">
+        <p class="reader-hint">Select a message to read it.</p>
+      </section>
+    </main>
+    <dialog id="composer">
+      <form id="compose-form" method="dialog">
+        <div class="dialog-head"><h2>New message</h2><button type="button" id="close-compose" aria-label="Close composer">×</button></div>
+        <label>To<input required name="to" type="email" placeholder="name@example.com" /></label>
+        <label>Subject<input required name="subject" placeholder="What is this about?" /></label>
+        <label>Message<textarea required name="body" rows="8" placeholder="Write your message…"></textarea></label>
+        <div class="dialog-actions"><button value="cancel" type="button" id="discard">Discard</button><button class="send" value="send" type="submit">Send message</button></div>
+      </form>
+    </dialog>
+    <template id="message-template"><article class="message-row" tabindex="0"><button class="star" type="button" aria-label="Star message">☆</button><div class="message-summary"><div class="sender-line"><strong class="sender"></strong><time></time></div><p class="subject"></p><p class="preview"></p></div></article></template>
+    <script src="app.js"></script>
+  </body>
+</html>
