@@ -1,0 +1,47 @@
+name: Mailbox public discovery CI
+on:
+  pull_request:
+    paths:
+      - 'public-site/**'
+      - '.github/workflows/public-site-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'public-site/**'
+      - '.github/workflows/public-site-ci.yml'
+permissions:
+  contents: read
+jobs:
+  public-content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: public-site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 tests/check_manifest.py && python3 tests/test_public_content.py
+      - run: find public_html tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Test public HTTP handlers on loopback
+        run: |
+          php -S 127.0.0.1:8765 -t public_html tests/router.php > php-test.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            cat php-test.log
+            exit 1
+          fi
+          python3 tests/test_mcp.py http://127.0.0.1:8765

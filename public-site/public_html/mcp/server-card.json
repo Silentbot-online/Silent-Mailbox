@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "online.silentbot.mail/public-discovery",
+  "version": "1.0.0",
+  "description": "Read-only public site information and mailbox setup guidance for Silent MailBox.",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mail.silentbot.online/mcp/",
+      "supportedProtocolVersions": ["2025-11-25"]
+    }
+  ]
+}
