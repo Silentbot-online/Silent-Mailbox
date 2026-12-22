@@ -1,0 +1,8 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {"name": "silent-mailbox-public-discovery", "version": "1.0.0"},
+  "transport": {"type": "streamable-http", "endpoint": "/mcp/"},
+  "capabilities": {"tools": {}}
+}

@@ -1,0 +1,53 @@
+# Silent MailBox public discovery layer, 2026-12-13.
+# Preserve protection for the existing server-side application and its secrets.
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<FilesMatch "(^\.|\.(sql|zip|tar|gz|log|py|ps1|md)$|^(package(-lock)?(\.previous)?\.json|sbom\.json|SHA256SUMS\.txt)$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} !^/\.well-known/(?:mcp/server-card\.json|ai-catalog\.json|acme-challenge/[A-Za-z0-9_-]+)$
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^(?:backend|database|scripts|tests|docs|deploy|node_modules(?:\.previous)?|\.github)(?:/|$) - [F,L]
+  RewriteRule ^mcp/server-card/?$ mcp/server-card.php [L]
+  # Negotiate only the fixed public documents; direct source/Markdown paths
+  # remain covered by the deny rules above.
+  RewriteRule ^(?:$|about/$|help/$|agents/$|privacy/$) public-page.php [L]
+</IfModule>
+
+<Files "ai-catalog.json">
+  ForceType application/ai-catalog+json
+</Files>
+
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType application/xml .xml
+  AddType application/json .json
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header set Link "<https://mail.silentbot.online/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://mail.silentbot.online/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", <https://mail.silentbot.online/mcp/server-card>; rel=\"service-desc\"; type=\"application/mcp-server-card+json\""
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|svg)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "^(robots\.txt|llms\.txt|sitemap\.xml|server-card\.json|ai-catalog\.json)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+  <FilesMatch "^(server-card\.json|ai-catalog\.json)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/markdown text/plain text/css application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>
