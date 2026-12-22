@@ -15,17 +15,17 @@
         <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>Silent Mailbox</span></div>
         <button id="compose-button" class="compose" type="button">+ Compose</button>
         <nav aria-label="Folders">
-          <button class="folder active" data-folder="Inbox" type="button">Inbox <span>3</span></button>
+          <button class="folder active" data-folder="Inbox" type="button">Inbox</button>
           <button class="folder" data-folder="Starred" type="button">Starred</button>
           <button class="folder" data-folder="Sent" type="button">Sent</button>
-          <button class="folder" data-folder="Drafts" type="button">Drafts <span>1</span></button>
+          <button class="folder" data-folder="Drafts" type="button">Drafts</button>
           <button class="folder" data-folder="Archive" type="button">Archive</button>
         </nav>
-        <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Private workspace</div>
+        <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Demo only · no mail connection</div>
       </aside>
       <section class="mailbox" aria-label="Mailbox">
         <header class="toolbar">
-          <div><p class="eyebrow">Workspace</p><h1 id="folder-title">Inbox</h1></div>
+          <div><p class="eyebrow">Local demo · changes reset on reload</p><h1 id="folder-title">Inbox</h1></div>
           <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search mail" aria-label="Search mail" /></label>
           <button id="theme-button" class="icon-button" type="button" aria-label="Switch color theme">◐</button>
         </header>
@@ -38,11 +38,11 @@
     </main>
     <dialog id="composer">
       <form id="compose-form" method="dialog">
-        <div class="dialog-head"><h2>New message</h2><button type="button" id="close-compose" aria-label="Close composer">×</button></div>
+        <div class="dialog-head"><h2>New demo message</h2><button type="button" id="close-compose" aria-label="Close composer">×</button></div>
         <label>To<input required name="to" type="email" placeholder="name@example.com" /></label>
         <label>Subject<input required name="subject" placeholder="What is this about?" /></label>
-        <label>Message<textarea required name="body" rows="8" placeholder="Write your message…"></textarea></label>
-        <div class="dialog-actions"><button value="cancel" type="button" id="discard">Discard</button><button class="send" value="send" type="submit">Send message</button></div>
+        <label>Message<textarea required name="body" rows="8" placeholder="Use fictional content only…"></textarea></label>
+        <div class="dialog-actions"><button value="cancel" type="button" id="discard">Discard</button><button class="send" value="send" type="submit">Simulate sending</button></div>
       </form>
     </dialog>
     <template id="message-template"><article class="message-row" tabindex="0"><button class="star" type="button" aria-label="Star message">☆</button><div class="message-summary"><div class="sender-line"><strong class="sender"></strong><time></time></div><p class="subject"></p><p class="preview"></p></div></article></template>
