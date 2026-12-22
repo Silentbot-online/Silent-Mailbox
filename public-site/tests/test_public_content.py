@@ -91,13 +91,26 @@ for page in PAGES:
         output=form['outputs'][0]
         assert output.get('id')=='public-connection-result' and output.get('role')=='status'
         assert output.get('aria-live')=='polite' and output.get('for')=='public-provider'
+    elif page=='/agents/':
+        assert not doc.forms, 'Agent demo must not submit user information'
+        assert [(item['tag'],item['attrs'].get('id')) for item in doc.controls]==[('button','demo-site'),('button','demo-pages'),('select','demo-provider'),('button','demo-guide')]
+        assert doc.controls[2]['options']==['overview','gmail','microsoft','yahoo','imap']
+        assert 'demo-provider' in doc.labels
+        for item in doc.controls:
+            attrs=item['attrs']
+            assert 'name' not in attrs and not any(k.startswith('on') for k in attrs)
+            if item['tag']=='button': assert attrs.get('type')=='button' and 'disabled' in attrs
     else:
         assert not doc.forms and not doc.controls, page+' must not contain credential, mail, or additional submission forms'
     assert doc.canonical==[ORIGIN+page], page+' has incorrect canonical'
     assert len(doc.descriptions)==1 and doc.descriptions[0], page+' needs one description'
     assert 'The mail application is not publicly available' in ''.join(doc.text), page+' misses availability status'
     assert any(s.get('src')=='/assets/agent-tools.js?v=20261213-2' and 'defer' in s for s in doc.scripts), page+' misses versioned deferred tool hook'
-    assert doc.stylesheets==['/assets/site.css?v=20261213-2'], page+' must use the current stylesheet cache version'
+    expected_styles=['/assets/site.css?v=20261213-2']
+    if page=='/agents/':
+        expected_styles.append('/assets/agent-demo.css?v=20261222-1')
+        assert any(x.get('src')=='/assets/agent-demo.js?v=20261222-1' and 'defer' in x for x in doc.scripts)
+    assert doc.stylesheets==expected_styles, page+' must use the current stylesheet cache version'
     assert len(doc.ld)==1, page+' needs one JSON-LD graph'
     data=json.loads(doc.ld[0]); graph=data['@graph']
     assert {x['@type'] for x in graph}=={'Organization','WebSite','WebPage'}

@@ -1,0 +1,4 @@
+.agent-demo .agent-demo-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 18px}
+.agent-demo .guide-field{flex:1 1 180px}
+.agent-demo .button:disabled{cursor:not-allowed;opacity:.55}
+.agent-demo pre{margin:12px 0 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere;max-height:26rem;overflow:auto;font-size:.82rem}

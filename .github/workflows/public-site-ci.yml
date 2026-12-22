@@ -45,3 +45,4 @@ jobs:
             exit 1
           fi
           python3 tests/test_mcp.py http://127.0.0.1:8765
+          SM_AGENT_DEMO_LOOPBACK=http://127.0.0.1:8765 node --test tests/agent-demo.test.js

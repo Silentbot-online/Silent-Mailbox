@@ -21,7 +21,8 @@ php -S 127.0.0.1:8765 -t public_html tests/router.php
 In another shell, run:
 ```sh
 python3 tests/test_mcp.py http://127.0.0.1:8765
+SM_AGENT_DEMO_LOOPBACK=http://127.0.0.1:8765 node --test tests/agent-demo.test.js
 ```
-Stop the loopback server when finished. The local router is not intended for production use. The DOM tests simulate browser APIs; they are not proof of native WebMCP support. CI tests against loopback only and never deploys.
+Stop the loopback server when finished. The local router is not intended for production use. The Agents page has an explicit human-click demonstration that calls the same-origin public MCP endpoint, displays real JSON or an error, and never accepts credentials. The loopback integration test exercises the browser click handlers against PHP. The DOM tests simulate browser APIs; they are not proof of native WebMCP support. CI tests against loopback only and never deploys.
 
 Actual provider authentication, SMTP/IMAP, user accounts, and full mailbox functionality remain unreleased and are not implemented by this public source.
