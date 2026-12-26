@@ -74,3 +74,7 @@ Read [Privacy and access boundaries](https://mail.silentbot.online/privacy/) for
 - [Help](https://mail.silentbot.online/help/)
 - [For agents](https://mail.silentbot.online/agents/)
 - [Privacy](https://mail.silentbot.online/privacy/)
+
+## Human-click public tool demonstration
+
+The HTML Agents page includes a browser demonstration for site information, listing public pages, and listed provider guidance. Each explicit click sends a same-origin JSON-RPC request to the public MCP endpoint and shows the returned public JSON or an error. It does not take credentials, connect a mailbox, or send email. The written documentation remains available without JavaScript.

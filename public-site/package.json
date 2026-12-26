@@ -3,8 +3,12 @@
   "version": "1.1.1",
   "private": true,
   "scripts": {
-    "test": "node --check public_html/assets/agent-tools.js && node --test tests/browser-tools.test.js"
+    "test": "node --check public_html/assets/agent-tools.js && node --check public_html/assets/agent-demo.js && node --test tests/*.test.js"
   },
-  "engines": { "node": ">=22" },
-  "devDependencies": { "jsdom": "26.1.0" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
 }
