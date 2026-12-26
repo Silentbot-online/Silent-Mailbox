@@ -1,0 +1,41 @@
+:root { color-scheme: light; --bg: #f5f7fb; --panel: #fff; --text: #101828; --muted: #475467; --line: #d0d5dd; --accent: #175cd3; --selection: #eaf2ff; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg); font: 15px/1.5 system-ui, sans-serif; }
+body.dark { color-scheme: dark; --bg: #101828; --panel: #182230; --text: #f0f4fa; --muted: #c5cfde; --line: #405166; --accent: #8cbbff; --selection: #263c57; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); border-radius: .5rem; padding: .5rem .75rem; background: var(--panel); }
+button:hover, .folder.active { background: var(--selection); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.app-shell { display: grid; grid-template-columns: 230px minmax(260px, 1fr) minmax(300px, 1.2fr); min-height: 100vh; }
+.sidebar, .mailbox, .reader { padding: 1.25rem; min-width: 0; background: var(--panel); }
+.sidebar, .mailbox { border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; margin-bottom: 1.25rem; }
+.brand-mark, .avatar { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .65rem; background: var(--selection); font-weight: 700; color: var(--accent); }
+.compose, .send { background: var(--accent); color: var(--panel); font-weight: 600; }
+.compose:hover, .send:hover { background: var(--accent); filter: brightness(.9); }
+.compose, .folder { width: 100%; margin-bottom: .5rem; text-align: left; }
+.sidebar-footer, .eyebrow, .mail-controls, time, .reader-hint, .empty, .preview { color: var(--muted); }
+.sidebar-footer { margin-top: 1.5rem; font-size: .85rem; }
+.toolbar { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+h1, h2, p { margin: 0; }
+.eyebrow { font-size: .8rem; }
+h1 { font-size: 1.5rem; }
+.search { display: flex; align-items: center; gap: .3rem; flex: 1; min-width: 8rem; }
+input, textarea { width: 100%; min-width: 0; padding: .55rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); }
+.mail-controls, .sender-line, .dialog-head, .dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 1rem 0; }
+.message-row { display: flex; align-items: flex-start; gap: .6rem; padding: .8rem; border-top: 1px solid var(--line); cursor: pointer; }
+.message-row.selected { background: var(--selection); }
+.message-row.unread .subject { font-weight: 700; }
+.message-summary { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.sender-line { margin: 0; }
+.star { border: 0; padding: .1rem .3rem; color: var(--accent); font-size: 1.25rem; }
+.preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.message-meta { margin: .7rem 0 1.5rem; overflow-wrap: anywhere; }
+.body-copy { overflow-wrap: anywhere; }
+dialog { width: min(92%, 560px); border-radius: .8rem; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+dialog::backdrop { background: #0008; }
+dialog label { display: grid; gap: .3rem; margin: .8rem 0; }
+.skip-link { position: absolute; left: .5rem; top: -5rem; background: var(--panel); color: var(--text); padding: .5rem; }
+.skip-link:focus { top: .5rem; }
+@media (max-width: 900px) { .app-shell { grid-template-columns: 190px 1fr; } .reader { grid-column: 2; border-top: 1px solid var(--line); } }
+@media (max-width: 560px) { .app-shell { display: block; } .sidebar, .mailbox { border-right: 0; border-bottom: 1px solid var(--line); } nav { display: flex; flex-wrap: wrap; gap: .3rem; } .folder { width: auto; margin: 0; } }

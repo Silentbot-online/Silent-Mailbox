@@ -5,8 +5,10 @@
   "description": "A privacy-first static mailbox dashboard starter.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/*.test.mjs",
-    "start": "npx serve dist -l 3000"
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs",
+    "start": "node scripts/serve.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
